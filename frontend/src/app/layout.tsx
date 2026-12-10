@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { GOOGLE_ADS_ID } from "@/utils/gtag";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -116,6 +118,21 @@ export default function RootLayout({
         </div>
         <Footer />
         <WhatsAppButton />
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Script id="google-tag-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('js', new Date());
+gtag('config', '${GOOGLE_ADS_ID}');`}
+            </Script>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+              strategy="afterInteractive"
+            />
+          </>
+        )}
       </body>
     </html>
   );

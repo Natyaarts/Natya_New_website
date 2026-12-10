@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle, ArrowUpRight, Sparkles, MessageSquare } from "lucide-react";
 import { API_URL } from "@/config/api";
+import { trackLeadConversion } from "@/utils/gtag";
 
 // Custom crisp SVG icons for 100% build reliability
 const TwitterIcon = ({ className = "w-3.5 h-3.5" }) => (
@@ -87,6 +88,7 @@ export default function ContactClient() {
 
       if (res.ok) {
         setSuccess(true);
+        trackLeadConversion();
         setFormData({
           name: "",
           mobile: "",
